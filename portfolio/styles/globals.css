@@ -1,225 +1,547 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "./tokens.css";
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-
-    /*
-     * Reserva a calha da barra de rolagem o tempo todo. Overlays do HeroUI
-     * (dropdown de idioma, tema, menu do navbar) travam o scroll com
-     * `overflow: hidden` no html enquanto abertos; sem a calha fixa a barra
-     * sumiria e o conteúdo daria um pulo lateral a cada abertura.
-     */
-    scrollbar-gutter: stable;
-  }
-
-  /* Respeita quem pediu menos movimento no sistema. */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-
-  ::selection {
-    @apply bg-primary/25;
-  }
-
-  :focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font:
+    400 18px/1.6 var(--font-sans),
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+button {
+  font-family: inherit;
+}
+[hidden] {
+  display: none !important;
 }
 
-/*
- * Modo de cores forçadas (o Alto Contraste do Windows). O sistema substitui
- * cores de texto, fundo e borda pela paleta dele — mas não mexe em
- * `background-image` nem em `-webkit-text-fill-color`. Fica fora de `@layer`
- * de propósito: são classes escritas à mão, e o Tailwind não as veria para
- * gerar utilitário nenhum.
- */
-@media (forced-colors: active) {
-  /*
-   * `bg-clip-text` + `text-transparent` pinta a letra com o gradiente. Sem o
-   * gradiente forçado a cor sistema, o texto — o nome no herói, o 404 —
-   * simplesmente não aparecia.
-   */
-  .bg-clip-text {
-    background-image: none;
-    -webkit-background-clip: border-box;
-    background-clip: border-box;
-    -webkit-text-fill-color: CanvasText;
-    color: CanvasText;
-  }
-
-  /*
-   * A miniatura ativa da galeria se distingue só pela cor da borda, e todas as
-   * bordas viram a mesma cor de sistema aqui. `Highlight` é a cor de seleção.
-   */
-  .thumbnail-active {
-    outline: 3px solid Highlight;
-    outline-offset: -3px;
-  }
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.05;
+}
+h2 {
+  font-size: clamp(30px, 3vw, 42px);
+}
+h3 {
+  font-size: clamp(23px, 2vw, 28px);
+}
+p {
+  text-wrap: pretty;
 }
 
-@layer utilities {
-  /* Usada nas tiras de miniaturas da galeria de projetos. */
-  .hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+main:focus {
+  outline: none;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
 
-  .hide-scrollbar::-webkit-scrollbar {
+/* --- estrutura --- */
+.container {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section {
+  padding-block: var(--section-space);
+}
+.skip-link {
+  position: absolute;
+  z-index: 30;
+  left: 16px;
+  top: 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--background);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:hover {
+  color: var(--background);
+}
+.skip-link:focus {
+  transform: translateY(12px);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- botões e links --- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--button);
+  color: #fff;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.button:hover {
+  background: var(--button-hover);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.button.secondary {
+  background: var(--button-secondary, none);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.button.secondary:hover {
+  box-shadow: inset 0 0 0 1.5px var(--text);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.text-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin-top: 22px;
+  font-weight: 600;
+}
+.text-links a {
+  padding-block: 8px;
+}
+
+/* --- navegação --- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+  backdrop-filter: blur(14px);
+}
+.navbar nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 34px);
+  min-height: 68px;
+  font-size: 17px;
+}
+.navbar a {
+  padding-block: 10px;
+  text-decoration: none;
+}
+.navbar .brand {
+  margin-right: auto;
+  font-weight: 600;
+}
+.navbar .items {
+  display: flex;
+  gap: inherit;
+}
+.navbar .item[aria-current] {
+  color: var(--accent);
+}
+.navbar .controls {
+  display: flex;
+}
+.navbar .control {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.navbar .control:hover {
+  background: var(--surface);
+  color: inherit;
+}
+.navbar .menu-toggle {
+  display: none;
+}
+.navbar .menu-toggle path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.3s cubic-bezier(0.3, 0.9, 0.25, 1),
+    opacity 0.15s;
+}
+.navbar .menu-toggle[aria-expanded="true"] path:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+.navbar .menu-toggle[aria-expanded="true"] path:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.navbar .menu-toggle[aria-expanded="true"] path:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+/* o ícone é o do tema de destino; na troca, um sai girando e o outro entra */
+.navbar .theme-switch {
+  view-transition-name: theme-switch;
+}
+.navbar .theme-switch svg {
+  grid-area: 1 / 1;
+}
+.navbar .theme-switch.animated svg {
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.25s;
+}
+:root:not(.dark) .navbar .sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+.dark .navbar .moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+/* traço que desliza até a página atual */
+.navbar .marker {
+  position: absolute;
+  left: 0;
+  bottom: 12px;
+  width: 100px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.navbar .marker.slides {
+  transition:
+    transform 0.5s cubic-bezier(0.3, 0.9, 0.25, 1),
+    opacity 0.25s;
+}
+
+/* --- voltar ao topo --- */
+.back-to-top {
+  position: fixed;
+  z-index: 8;
+  right: 12px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: var(--button);
+  color: #fff;
+  box-shadow: 0 4px 16px var(--shadow);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    visibility 0.2s,
+    background 0.2s;
+}
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.back-to-top:hover {
+  background: var(--button-hover);
+}
+
+/* --- rodapé --- */
+.footer {
+  overflow: hidden;
+  background: var(--board);
+  color: var(--chalk);
+}
+.footer .drawings {
+  height: 330px;
+  background: url("/lousa/giz.webp") 50% 0 / 1920px 330px repeat-x;
+}
+.footer .container {
+  padding-block: 20px 28px;
+}
+.footer .columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px clamp(32px, 5vw, 72px);
+  padding-bottom: clamp(40px, 5vw, 60px);
+}
+.footer h2 {
+  font-size: clamp(24px, 2.2vw, 30px);
+}
+.footer h3 {
+  font-size: 17px;
+}
+.footer p {
+  max-width: 36ch;
+  margin-top: 12px;
+  color: var(--chalk-muted);
+}
+.footer ul {
+  margin-top: 8px;
+}
+.footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--chalk-muted);
+  text-decoration: none;
+}
+.footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.footer .email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  color: #5aa2ff;
+  font-size: clamp(18px, 1.6vw, 21px);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.footer .bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 32px;
+  padding-top: 22px;
+  border-top: 1px solid #f1eee433;
+  font-size: 14px;
+}
+.footer .bottom p {
+  max-width: none;
+  margin: 0;
+}
+.footer :focus-visible {
+  outline-color: var(--chalk-yellow);
+}
+
+/* --- fundo de mapa: as ruas são os vãos entre os quarteirões do desenho --- */
+.map {
+  --map-image: url("/mapas/sao-jose-dos-campos.svg");
+  --text-muted: light-dark(#465160, #c6d0dc);
+  --button-secondary: light-dark(#fff, #263a54);
+  /* apaga as ruas atrás do texto, para ele não disputar com o mapa */
+  --veil: color-mix(in srgb, var(--blocks) 88%, #0000);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+      90deg,
+      var(--veil) var(--veil-from, 40%),
+      #0000 var(--veil-to, 74%)
+    )
+    var(--streets);
+}
+.map::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--blocks);
+  mask: var(--map-image) var(--map-position, 0% 50%) / cover;
+}
+.map-poa {
+  --map-image: url("/mapas/poa.svg");
+}
+.page-title {
+  --veil-from: 52%;
+  --veil-to: 88%;
+}
+.page-title .container {
+  padding-block: clamp(44px, 6vw, 84px) clamp(40px, 5vw, 68px);
+}
+.page-title p {
+  margin-top: 14px;
+  max-width: 36em;
+  color: var(--text-muted);
+  font-size: 20px;
+}
+
+.warm {
+  --text-muted: light-dark(#525c69, #b9b7cc);
+  --line: light-dark(#e3d8c0, #3a3453);
+  --button-secondary: light-dark(#fff, #393254);
+  background: var(--warm);
+}
+.warm .button.secondary {
+  box-shadow: none;
+}
+
+/* --- página de aviso: 404 e erro --- */
+.message {
+  min-height: 60vh;
+  display: grid;
+  align-items: center;
+}
+
+/* sem margem lateral sobrando: o botão de voltar ao topo cobriria os créditos */
+@media (max-width: 1279px) {
+  .footer .bottom {
+    padding-right: 52px;
+  }
+}
+@media (max-width: 860px) {
+  .map {
+    --map-position: 38% 50%;
+    background: linear-gradient(var(--veil) 48%, #0000 78%) var(--streets);
+  }
+  .map.page-title {
+    background: linear-gradient(var(--veil), var(--veil)) var(--streets);
+  }
+  .navbar nav {
+    padding-block: 8px;
+    gap: 0 20px;
+  }
+  .navbar .marker {
     display: none;
   }
 }
-
-::-webkit-scrollbar {
-  height: 8px;
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--heroui-primary) / 0.6);
-  border-radius: 16px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--heroui-primary));
-}
-
-/*
- * Entrada dos blocos ao entrar na tela.
- *
- * O estado de repouso é visível de propósito: quem esconde é o atributo
- * `data-reveal`, que só o JavaScript põe, e só no que está fora da tela. Antes
- * o `opacity: 0` vinha no HTML do servidor e a página chegava em branco até a
- * hidratação.
- *
- * Tudo dentro de `no-preference`: quem pediu menos movimento recebe o conteúdo
- * parado e visível, sem nunca passar pelo estado escondido.
- */
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(var(--reveal-y, 24px));
+@media (max-width: 700px) {
+  .footer .drawings {
+    background: url("/lousa/giz-m.webp") 50% 0 / 430px 330px repeat-x;
   }
-
-  to {
-    opacity: 1;
-    transform: none;
+  .footer .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .footer .columns > :first-child {
+    grid-column: 1 / -1;
   }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal="pending"] {
-    opacity: 0;
-    transform: translateY(var(--reveal-y, 24px));
+/* celular: os itens viram um menu que abre abaixo da barra */
+@media (max-width: 640px) {
+  .navbar nav {
+    gap: 0;
   }
-
-  [data-reveal="in"] {
-    animation: reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1)
-      var(--reveal-delay, 0s) backwards;
+  .navbar .menu-toggle {
+    display: grid;
+    order: 1;
+    margin-right: -10px;
   }
-}
-
-/*
- * Altura do herói. `100vh` no celular conta a barra do navegador que some ao
- * rolar, e a seção fica mais alta que a tela — é o pulo clássico. `dvh`
- * acompanha a altura real; o `@supports` mantém `vh` como piso para quem não
- * tem suporte.
- */
-.min-h-heroi {
-  min-height: calc(100vh - 4rem);
-}
-
-@supports (height: 100dvh) {
-  .min-h-heroi {
-    min-height: calc(100dvh - 4rem);
+  .navbar .items {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    display: grid;
+    gap: 0;
+    padding: 4px var(--gutter) 16px;
+    background: var(--background);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 24px -12px var(--shadow);
+    /* desce de trás da barra; os -40px deixam a sombra aparecer */
+    clip-path: inset(0 0 100%);
+    visibility: hidden;
+    transition:
+      clip-path 0.25s cubic-bezier(0.3, 0.9, 0.25, 1),
+      visibility 0.25s;
+  }
+  .navbar .items.open {
+    clip-path: inset(0 0 -40px);
+    visibility: visible;
+  }
+  .navbar .item {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .navbar .item + .item {
+    border-top: 1px solid var(--line);
   }
 }
 
-/*
- * Variantes da mesma ideia, para os dois lugares que animavam pelo Framer
- * Motion com `initial={{ opacity: 0 }}` — o retrato do herói e a barra de
- * navegação. Em CSS o estado de repouso é visível, então a barra não depende
- * mais de hidratação para existir.
- */
-@keyframes reveal-zoom {
-  from {
-    opacity: 0;
-    transform: scale(0.88);
+/* Respeita quem pediu menos movimento no sistema. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes reveal-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-80px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Manchas de luz que sobem e descem atrás do retrato. Puramente decorativas. */
-@keyframes flutua-sobe {
-  0%,
-  100% {
-    transform: translateY(-10px);
-  }
-
-  50% {
-    transform: translateY(10px);
-  }
-}
-
-@keyframes flutua-desce {
-  0%,
-  100% {
-    transform: translateY(10px);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal="zoom"] {
-    animation: reveal-zoom 0.7s cubic-bezier(0.22, 1, 0.36, 1)
-      var(--reveal-delay, 0s) backwards;
-  }
-
-  [data-reveal="drop"] {
-    animation: reveal-drop 0.4s ease-out backwards;
-  }
-
-  .flutua-sobe {
-    animation: flutua-sobe 4s ease-in-out infinite;
-  }
-
-  .flutua-desce {
-    animation: flutua-desce 3s ease-in-out infinite;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -233,16 +555,10 @@
   animation-duration: 400ms;
   animation-timing-function: ease-in-out;
 }
-
-/*
- * O botão de tema sai do crossfade: sem a foto antiga e com a nova sem
- * animação, o que aparece durante a troca é o botão ao vivo, girando os
- * ícones com as próprias transições.
- */
-::view-transition-old(theme-toggle) {
+/* o botão fica fora do crossfade, senão a foto do ícone antigo cobriria o giro */
+::view-transition-old(theme-switch) {
   display: none;
 }
-
-::view-transition-new(theme-toggle) {
+::view-transition-new(theme-switch) {
   animation: none;
 }

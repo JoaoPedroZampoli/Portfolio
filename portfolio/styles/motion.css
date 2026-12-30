@@ -1,0 +1,108 @@
+/*
+ * Entrada dos textos. A classe `motion` é posta no <html> antes da primeira
+ * pintura (components/motion-root.tsx), e só para quem não pediu menos
+ * movimento. Sem ela, tudo já nasce visível.
+ */
+.word {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.word > span {
+  display: inline-block;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media screen {
+  .motion .page {
+    animation: page-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .motion .page.home {
+    animation: none;
+  }
+  .motion .page.about {
+    animation: appear 0.3s;
+  }
+
+  /* títulos: esperam entrar na tela (components/reveal-title.tsx põe `seen`) */
+  .motion .reveal-title .word > span {
+    transform: translateY(112%);
+  }
+  .motion .reveal-title .year,
+  .motion .reveal-title ~ :is(p, small, .text-links, .button) {
+    opacity: 0;
+  }
+  .motion .reveal-title.seen .word > span {
+    transform: none;
+    animation: rise 0.75s calc(var(--n) * 0.06s) cubic-bezier(0.2, 0.85, 0.2, 1)
+      backwards;
+  }
+  .motion .reveal-title.seen .year {
+    opacity: 1;
+    animation: appear 0.5s 0.3s backwards;
+  }
+  .motion .reveal-title.seen ~ :is(p, small, .text-links, .button) {
+    opacity: 1;
+    animation: appear 0.6s var(--delay, 0.2s) backwards;
+  }
+  .reveal-title + * {
+    --delay: 0.2s;
+  }
+  .reveal-title + * + * {
+    --delay: 0.29s;
+  }
+  .reveal-title + * + * + * {
+    --delay: 0.38s;
+  }
+  .reveal-title + * + * + * + * {
+    --delay: 0.47s;
+  }
+
+  /* o filtro esconde e mostra cartões, e isso recomeçaria a animação dos textos deles */
+  .motion .settled .reveal-title :is(.word > span, .year),
+  .motion .settled .reveal-title ~ :is(p, small, .text-links, .button) {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  /* o nome, na página inicial: toca ao abrir, sem depender de hidratação */
+  .motion .hero .reveal-title .word > span {
+    transform: none;
+    animation: rise 0.8s calc(0.12s + var(--n) * 0.09s)
+      cubic-bezier(0.2, 0.85, 0.2, 1) both;
+  }
+  .motion .hero .greeting {
+    animation: appear 0.5s 0.05s both;
+  }
+  .motion .hero .reveal-title ~ p {
+    opacity: 1;
+    animation: appear 0.6s 0.55s both;
+  }
+  .motion .hero .actions {
+    animation: appear 0.6s 0.7s both;
+  }
+  .motion .hero .collage {
+    animation: page-in 0.5s both;
+  }
+}

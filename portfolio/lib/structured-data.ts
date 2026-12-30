@@ -1,15 +1,8 @@
 import type { Locale } from "@/i18n/config";
-import type { TimelineEntry } from "@/types";
 
 import { siteConfig } from "@/config/site";
 import { timeline } from "@/data/experience";
 import { getDictionary } from "@/i18n/dictionaries";
-
-function organizationName(entry: TimelineEntry, locale: Locale): string {
-  return typeof entry.organization === "string"
-    ? entry.organization
-    : entry.organization[locale];
-}
 
 /**
  * Dados estruturados schema.org do site.
@@ -19,9 +12,7 @@ function organizationName(entry: TimelineEntry, locale: Locale): string {
  * pessoa deste site.
  *
  * Emprego e formação saem da própria timeline para não virarem uma segunda
- * fonte de verdade que envelhece sozinha. Entram só as instituições com site
- * próprio — é o que separa uma organização real de entradas como
- * "Autodidatismo e plataformas online".
+ * fonte de verdade que envelhece sozinha.
  *
  * O e-mail fica de fora de propósito: não acrescenta nada aos buscadores e
  * publicá-lo em formato legível por máquina só facilita a vida de quem coleta
@@ -31,7 +22,7 @@ export function structuredData(locale: Locale) {
   const dict = getDictionary(locale);
 
   const currentJob = timeline.find(
-    (entry) => entry.kind === "work" && !entry.end,
+    (entry) => entry.kind === "work" && entry.current,
   );
   const schools = timeline.filter(
     (entry) => entry.kind === "education" && entry.organizationUrl,
@@ -55,14 +46,14 @@ export function structuredData(locale: Locale) {
     ...(currentJob && {
       worksFor: {
         "@type": "Organization",
-        name: organizationName(currentJob, locale),
+        name: currentJob.organization,
         ...(currentJob.organizationUrl && { url: currentJob.organizationUrl }),
       },
     }),
     ...(schools.length > 0 && {
       alumniOf: schools.map((entry) => ({
         "@type": "EducationalOrganization",
-        name: organizationName(entry, locale),
+        name: entry.organization,
         url: entry.organizationUrl,
       })),
     }),

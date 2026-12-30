@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ProjectsExplorer } from "@/components/projects-explorer";
-import { SectionHeader } from "@/components/section-header";
+import { RevealTitle } from "@/components/reveal-title";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -35,12 +35,13 @@ export default async function ProjectsPage({
   const dict = getDictionary(typedLocale);
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-6 py-16 md:py-24">
-      <SectionHeader
-        as="h1"
-        subtitle={dict.projects.subtitle}
-        title={dict.projects.title}
-      />
+    <div className="page">
+      <div className="map page-title">
+        <div className="container">
+          <RevealTitle as="h1" text={dict.projects.title} />
+          <p>{dict.projects.subtitle}</p>
+        </div>
+      </div>
       <ProjectsExplorer dict={dict} locale={typedLocale} />
     </div>
   );

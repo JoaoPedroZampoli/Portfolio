@@ -6,15 +6,7 @@ export const siteConfig = {
   author: "João Pedro da Silva Zampoli",
   shortName: "João Pedro Zampoli",
   email: "joaopedro.zampoli@gmail.com",
-  /** Texto exibido no rodapé e na página de contato. */
-  location: {
-    pt: "Jacareí / São José dos Campos — SP, Brasil",
-    en: "Jacareí / São José dos Campos — SP, Brazil",
-  },
-  /**
-   * A mesma informação em campos separados, para os dados estruturados.
-   * Fica ao lado de `location` de propósito: se um mudar, o outro está à vista.
-   */
+  /** Para os dados estruturados. O texto da página de contato fica no dicionário. */
   address: {
     locality: "São José dos Campos",
     region: "SP",
@@ -23,9 +15,9 @@ export const siteConfig = {
   /** A ordem aqui define a ordem no menu e no rodapé. */
   navItems: [
     { key: "home", href: "" },
-    { key: "about", href: "/about" },
     { key: "projects", href: "/projects" },
     { key: "blog", href: "/blog" },
+    { key: "about", href: "/about" },
     { key: "contact", href: "/contact" },
   ] as const,
   links: {
@@ -41,7 +33,7 @@ export const siteConfig = {
    */
   googleSiteVerification: "I6GS6G0ZDTvOUm5-iGJXjJEIe7pVJWlS102hPbzb2AA",
   /**
-   * Liga os links do currículo (herói, Sobre e rodapé). Desligado enquanto o
+   * Liga os links do currículo (herói e rodapé). Desligado enquanto o
    * PDF é refeito. Os arquivos continuam em `public/resume`, acessíveis por
    * quem tiver a URL direta.
    */

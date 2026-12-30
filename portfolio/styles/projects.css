@@ -1,0 +1,186 @@
+/* --- projeto, igual na página inicial e na de projetos --- */
+.project p {
+  margin-top: 14px;
+  color: var(--text-muted);
+}
+.project .role {
+  color: var(--text);
+  font-weight: 500;
+}
+.project .tech {
+  font-size: 16px;
+}
+.year {
+  margin-left: 10px;
+  color: var(--text-muted);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover.slide {
+  display: grid;
+  place-items: center;
+  border-color: transparent;
+  background: light-dark(#4f84ec, #2f5fc0);
+}
+.cover.slide img {
+  width: 86%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  box-shadow: 0 18px 36px -18px #0a1c4a99;
+}
+
+/* --- telas com abas --- */
+.gallery .screens {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  aspect-ratio: 1.76;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 26px 50px -30px var(--shadow);
+}
+.gallery img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  opacity: 0;
+  transform: scale(1.03);
+  transition:
+    opacity 0.45s,
+    transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.gallery img.visible {
+  opacity: 1;
+  transform: none;
+}
+.gallery .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.gallery button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.gallery button:hover {
+  color: var(--text);
+}
+.gallery button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* --- página de projetos --- */
+.filters {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 32px;
+}
+.filters button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.filters button:hover {
+  color: var(--text);
+}
+.filters button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--background);
+}
+
+/*
+ * Cópia dos botões com as cores invertidas, recortada no formato do escolhido.
+ * Mover o recorte faz o fundo deslizar e a cor de cada letra mudar só quando
+ * ele passa por cima.
+ */
+.filters .highlight {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: inherit;
+  gap: inherit;
+  background: var(--text);
+  pointer-events: none;
+}
+.filters .highlight.slides {
+  transition: clip-path 0.42s cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+.filters .highlight button {
+  color: var(--background);
+}
+.filters.enhanced > button[aria-pressed="true"] {
+  background: none;
+  color: var(--text-muted);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 5vw, 72px) clamp(28px, 4vw, 56px);
+  padding-block: 36px var(--section-space);
+}
+.project-grid h2 {
+  font-size: clamp(23px, 2vw, 28px);
+}
+.project-grid .project p {
+  margin-top: 12px;
+}
+@media (max-width: 860px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* O alto contraste troca as cores de fundo, que são o que marca o escolhido. */
+@media (forced-colors: active) {
+  .gallery button[aria-pressed="true"],
+  .filters > button[aria-pressed="true"],
+  .filters.enhanced > button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .filters .highlight {
+    display: none;
+  }
+}

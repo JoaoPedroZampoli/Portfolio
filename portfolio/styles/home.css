@@ -1,0 +1,133 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 40px clamp(32px, 4.5vw, 72px);
+  align-items: center;
+  min-height: min(calc(100svh - 68px), 800px);
+  padding-block: 32px 56px;
+}
+.hero h1 {
+  font-size: clamp(38px, 4.5vw, 62px);
+}
+.hero .greeting {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: 0.52em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.hero p {
+  margin-top: 22px;
+  max-width: 33em;
+  color: var(--text-muted);
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+
+.collage {
+  position: relative;
+  aspect-ratio: 1 / 0.93;
+}
+.collage > * {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow:
+    0 30px 60px -24px var(--shadow),
+    0 4px 14px var(--shadow);
+}
+.collage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.collage a {
+  outline-offset: 4px;
+}
+.collage a:hover {
+  z-index: 3;
+}
+.collage .photo {
+  left: 14%;
+  top: 0;
+  width: 74%;
+  aspect-ratio: 1 / 1.08;
+  border-radius: 28px;
+}
+.collage .left {
+  left: 0;
+  bottom: 13%;
+  width: 36%;
+  aspect-ratio: 1.28;
+}
+.collage .right {
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  aspect-ratio: 1.62;
+}
+
+.project-large {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 28px clamp(36px, 5vw, 72px);
+  align-items: center;
+  margin-top: clamp(44px, 5vw, 72px);
+}
+/* o segundo inverte os lados */
+.project-large + .project-large {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  margin-top: clamp(72px, 8vw, 112px);
+}
+.project-large + .project-large > :first-child {
+  order: 1;
+}
+.projects-medium {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 72px);
+  margin-top: clamp(72px, 8vw, 112px);
+}
+.all-projects {
+  margin-top: clamp(56px, 6vw, 88px);
+  text-align: center;
+}
+
+.about-teaser {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 28px clamp(32px, 5vw, 64px);
+  align-items: center;
+  padding-block: clamp(56px, 6vw, 88px);
+}
+.about-teaser img {
+  border-radius: 22px;
+}
+.about-teaser p {
+  margin: 14px 0 24px;
+  max-width: 38em;
+  font-size: 20px;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-top: 40px;
+  }
+  .collage {
+    max-width: 520px;
+  }
+  .project-large,
+  .project-large + .project-large,
+  .projects-medium,
+  .about-teaser {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-large + .project-large > :first-child {
+    order: 0;
+  }
+  .about-teaser img {
+    width: 140px;
+  }
+}

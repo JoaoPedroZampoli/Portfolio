@@ -4,17 +4,6 @@ export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "pt";
 
-/**
- * Rótulos usados no seletor de idioma.
- *
- * A bandeira saiu daqui: era emoji, que o Windows não desenha. Agora é um
- * componente SVG, mapeado em `locale-switch` — este módulo não importa React.
- */
-export const localeNames: Record<Locale, { label: string }> = {
-  pt: { label: "Português" },
-  en: { label: "English" },
-};
-
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
@@ -25,6 +14,7 @@ export function isLocale(value: string): value is Locale {
  */
 export type Localized<T = string> = Record<Locale, T>;
 
-export function pick<T>(value: Localized<T>, locale: Locale): T {
-  return value[locale];
+/** Aceita também o valor solto, para o que é igual nos dois idiomas. */
+export function pick(value: string | Localized, locale: Locale): string {
+  return typeof value === "string" ? value : value[locale];
 }

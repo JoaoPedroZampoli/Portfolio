@@ -3,17 +3,23 @@ import type { Metadata, Viewport } from "next";
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import clsx from "clsx";
 import { notFound } from "next/navigation";
 
 import "@/styles/globals.css";
+import "@/styles/projects.css";
+import "@/styles/home.css";
+import "@/styles/about.css";
+import "@/styles/blog.css";
+import "@/styles/contact.css";
+import "@/styles/motion.css";
 
 import { Providers } from "../providers";
 
+import { BackToTop } from "@/components/back-to-top";
 import { Footer } from "@/components/footer";
+import { MotionRoot } from "@/components/motion-root";
 import { Navbar } from "@/components/navbar";
-import { ScrollToTop } from "@/components/scroll-to-top";
-import { fontMono, fontSans } from "@/config/fonts";
+import { fontSans } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -75,7 +81,7 @@ export async function generateMetadata({
       siteName: dict.meta.title,
       title: `${dict.meta.title} — ${dict.meta.tagline}`,
       description: dict.meta.description,
-      // Cartão 1200x630 capturado da página `/og-preview`, na proporção que o
+      // Cartão 1200x630 capturado do topo da home, na proporção que o
       // `summary_large_image` espera.
       images: [
         {
@@ -103,7 +109,7 @@ export async function generateMetadata({
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0e11" },
   ],
 };
 
@@ -127,50 +133,36 @@ export default async function LocaleLayout({
       data-scroll-behavior="smooth"
       lang={typedLocale === "pt" ? "pt-BR" : "en"}
     >
-      <body
-        className={clsx(
-          "min-h-screen bg-background font-sans antialiased",
-          fontSans.variable,
-          fontMono.variable,
-        )}
-      >
+      <body className={fontSans.variable}>
+        <MotionRoot />
         <script
           dangerouslySetInnerHTML={{
             __html: serializeJsonLd(structuredData(typedLocale)),
           }}
           type="application/ld+json"
         />
-        <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
-          <div className="relative flex flex-col min-h-screen">
-            {/*
+        <Providers themeProps={{ attribute: "class", defaultTheme: "system" }}>
+          {/*
               Antes do conteúdo há uma dezena de elementos focáveis na navbar.
               Este link fica invisível até receber foco, e é a primeira parada
               do Tab em qualquer página.
             */}
-            <a
-              className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:font-medium focus:text-primary-foreground"
-              href="#main-content"
-            >
-              {dict.common.skipToContent}
-            </a>
-            <Navbar dict={dict} locale={typedLocale} />
-            {/*
+          <a className="skip-link" href="#main-content">
+            {dict.common.skipToContent}
+          </a>
+          <Navbar dict={dict} locale={typedLocale} />
+          {/*
               `<main>` não é focável por padrão: em alguns navegadores o link
               acima rolaria a página sem mover o foco, e o próximo Tab voltaria
               para a navbar. O `tabIndex={-1}` o torna alvo programático sem
               entrar na ordem de tabulação; o contorno fica suprimido porque
               envolveria a página inteira.
             */}
-            <main
-              className="flex-grow focus:outline-none"
-              id="main-content"
-              tabIndex={-1}
-            >
-              {children}
-            </main>
-            <Footer dict={dict} locale={typedLocale} />
-            <ScrollToTop label={dict.common.backToTop} />
-          </div>
+          <main id="main-content" tabIndex={-1}>
+            {children}
+          </main>
+          <Footer dict={dict} locale={typedLocale} />
+          <BackToTop label={dict.common.backToTop} />
         </Providers>
         <Analytics />
         <SpeedInsights />
