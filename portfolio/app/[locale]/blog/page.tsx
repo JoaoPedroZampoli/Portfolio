@@ -1,8 +1,10 @@
 import type { Locale } from "@/i18n/config";
 import type { Metadata } from "next";
 
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { PostCover } from "@/components/post-cover";
 import { RevealTitle } from "@/components/reveal-title";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -52,6 +54,19 @@ export default async function BlogPage({
           <ul>
             {posts.map((post) => (
               <li key={post.slug}>
+                {/* Atalho para o mouse: o título já é o link de verdade. */}
+                <Link
+                  aria-hidden="true"
+                  className="cover-link"
+                  href={localePath(typedLocale, `/blog/${post.slug}`)}
+                  tabIndex={-1}
+                >
+                  <PostCover
+                    alt=""
+                    sizes="(min-width: 861px) 280px, (min-width: 561px) 200px, 92vw"
+                    src={post.cover}
+                  />
+                </Link>
                 <RevealTitle
                   as="h2"
                   href={localePath(typedLocale, `/blog/${post.slug}`)}

@@ -5,6 +5,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { PostCover } from "@/components/post-cover";
 import { RevealTitle } from "@/components/reveal-title";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -47,7 +48,16 @@ export async function generateMetadata({
       description: post.summary,
       publishedTime: post.date,
       tags: post.tags,
+      ...(post.cover && { images: [{ url: post.cover, alt: post.coverAlt }] }),
     },
+    ...(post.cover && {
+      twitter: {
+        card: "summary_large_image",
+        title: post.title,
+        description: post.summary,
+        images: [post.cover],
+      },
+    }),
   };
 }
 
@@ -85,6 +95,12 @@ export default async function BlogPostPage({ params }: PageProps) {
         <time dateTime={post.date}>{formatDate(post.date, typedLocale)}</time>,{" "}
         {post.readingTime} {dict.blog.minutesRead}
       </p>
+      <PostCover
+        priority
+        alt={post.coverAlt}
+        sizes="(min-width: 920px) 880px, 94vw"
+        src={post.cover}
+      />
       <div className="post-body">
         <MDXRemote components={mdxComponents} source={post.content} />
       </div>

@@ -102,10 +102,17 @@ title: "Título do post"
 summary: "Uma ou duas frases que aparecem na listagem."
 date: "2026-03-10"
 tags: ["tag-um", "tag-dois"]
+cover: "/blog/meu-post.jpg"
+coverAlt: "O que aparece na foto"
 ---
 
 Conteúdo em Markdown/MDX.
 ```
+
+A capa é opcional: coloque a foto em `public/blog/`, de preferência em 16:9 e com
+1760px de largura (outras proporções são cortadas pelo centro). Ela aparece na
+listagem, no topo do post e no cartão de compartilhamento. Sem `cover`, o site
+mostra um mapa no lugar.
 
 O tempo de leitura é calculado automaticamente. Use `draft: true` para manter o
 post visível em desenvolvimento e escondido em produção. Posts só existem no

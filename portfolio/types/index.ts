@@ -87,6 +87,9 @@ export interface BlogPostMeta {
   date: string;
   tags: string[];
   readingTime: number;
+  /** Capa, em public/. Sem ela, o site mostra um mapa no lugar. */
+  cover?: string;
+  coverAlt: string;
   draft?: boolean;
 }
 

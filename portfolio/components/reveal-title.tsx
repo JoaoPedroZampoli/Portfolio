@@ -70,7 +70,9 @@ export function RevealTitle({
     <Heading ref={ref} className={clsx("reveal-title", seen && "seen")}>
       {greeting ? <span className="greeting">{greeting} </span> : null}
       {href ? (
-        <Link href={href}>{words}</Link>
+        <Link href={href}>
+          <span className="underlined">{words}</span>
+        </Link>
       ) : (
         <span lang={lang}>{words}</span>
       )}
