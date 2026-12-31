@@ -45,9 +45,14 @@ export function ThemeSwitch({ label }: ThemeSwitchProps) {
       return;
     }
 
-    document.startViewTransition(() => {
+    const transition = document.startViewTransition(() => {
       flushSync(() => setTheme(next));
     });
+
+    // Com a aba escondida ou outro clique no meio, o navegador cancela só a
+    // animação e rejeita `ready`; o tema troca do mesmo jeito. Um erro dentro
+    // do callback continua aparecendo, por `updateCallbackDone`.
+    transition.ready.catch(() => {});
   };
 
   return (
