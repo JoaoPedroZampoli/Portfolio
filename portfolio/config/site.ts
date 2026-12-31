@@ -33,11 +33,11 @@ export const siteConfig = {
    */
   googleSiteVerification: "I6GS6G0ZDTvOUm5-iGJXjJEIe7pVJWlS102hPbzb2AA",
   /**
-   * Liga os links do currículo (herói e rodapé). Desligado enquanto o
-   * PDF é refeito. Os arquivos continuam em `public/resume`, acessíveis por
-   * quem tiver a URL direta.
+   * Liga os links do currículo (herói e rodapé). Os PDFs de `public/resume`
+   * são a versão para a web, sem telefone. Desligar só tira os links: os
+   * arquivos continuam acessíveis por quem tiver a URL direta.
    */
-  showResume: false,
+  showResume: true,
   resume: {
     pt: "/resume/Curriculo - Online Version - JoaoPedroZampoli.pdf",
     en: "/resume/Resume - Online Version - JoaoPedroZampoli.pdf",

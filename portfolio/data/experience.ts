@@ -13,8 +13,8 @@ export const timeline: TimelineEntry[] = [
     kind: "work",
     period: { pt: "2026", en: "2026" },
     text: {
-      pt: "Estágio em Engenharia de Software. Serviços em Clojure no ecossistema de microsserviços do banco, com testes e deploy contínuo.",
-      en: "Software Engineering intern. Clojure services in the bank's microservice ecosystem, with testing and continuous deployment.",
+      pt: "Estágio em Engenharia de Software, com Clojure. Por conta própria, corrigi um loop de navegação, um dos bloqueios de uma migração do app, e ajudei na antecipação de parcelas.",
+      en: "Software Engineering intern, with Clojure. I took the initiative to fix a navigation loop that was one of the blockers of an app migration, and contributed to early loan payments.",
     },
     doodle: {
       name: "cartao",

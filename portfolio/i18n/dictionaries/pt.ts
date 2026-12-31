@@ -43,7 +43,7 @@ const pt = {
       "Em 2026, no Nubank, desenvolvi serviços em Clojure e aprendi na prática o que muda quando o software roda em larga escala.",
     ],
     facts: [
-      { label: "Falo", value: "Português, inglês (B2/C1) e espanhol (A2)" },
+      { label: "Falo", value: "Português, inglês (B2/C1) e espanhol (B1)" },
       { label: "Gosto de", value: "Jogos, música, viagens e idiomas" },
     ],
     timelineTitle: "Trajetória",

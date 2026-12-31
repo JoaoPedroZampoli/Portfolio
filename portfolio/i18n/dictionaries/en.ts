@@ -51,7 +51,7 @@ const en: typeof pt = {
     facts: [
       {
         label: "I speak",
-        value: "Portuguese, English (B2/C1) and Spanish (A2)",
+        value: "Portuguese, English (B2/C1) and Spanish (B1)",
       },
       { label: "I like", value: "Games, music, travel and languages" },
     ],
