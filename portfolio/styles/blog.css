@@ -1,0 +1,151 @@
+.post-list {
+  padding-block: 36px var(--section-space);
+}
+.post-list li {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  gap: 4px 32px;
+  align-items: baseline;
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+}
+.post-list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.post-list h2 {
+  font-size: clamp(23px, 2.1vw, 29px);
+}
+.post-list h2 a {
+  display: block;
+  padding-block: 8px;
+  text-decoration: none;
+}
+/*
+ * Cada palavra do título é um bloco (ver .word em motion.css), e o sublinhado do
+ * navegador não passa por blocos: sairia só nos espaços. O fundo do elemento em
+ * volta passa por tudo, inclusive quando o título quebra em mais de uma linha.
+ */
+.post-list :is(h2 a:hover, .cover-link:hover + h2) .underlined {
+  background: linear-gradient(currentcolor 0 0) 0 100% / 100% 2px no-repeat;
+}
+.post-list .cover-link:hover + h2 {
+  color: var(--accent);
+}
+.post-list .cover-link {
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+.post-list p {
+  max-width: 40em;
+  color: var(--text-muted);
+}
+.post-list li p {
+  grid-column: 2;
+}
+.post-list small {
+  grid-row: 1;
+  grid-column: 3;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.post-cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  background: var(--surface);
+}
+.post-cover.map {
+  background: var(--streets);
+}
+.post-cover img {
+  object-fit: cover;
+}
+
+.post {
+  max-width: 46em;
+  margin-inline: auto;
+  padding: clamp(40px, 5vw, 72px) 20px var(--section-space);
+  font-size: 20px;
+}
+.post > h1 {
+  margin-top: 12px;
+  font-size: clamp(34px, 4vw, 50px);
+}
+.post .back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.post .date {
+  margin-top: 20px;
+  color: var(--text-muted);
+}
+.post .post-cover {
+  margin-top: 32px;
+}
+.post-body > * {
+  margin: 20px 0 0;
+}
+.post-body > h2 {
+  margin-top: 48px;
+  font-size: 28px;
+}
+.post-body > h3 {
+  margin-top: 36px;
+  font-size: 23px;
+}
+.post-body :is(ul, ol) {
+  padding-left: 1.2em;
+}
+.post-body ul {
+  list-style: disc;
+}
+.post-body > blockquote {
+  padding-block: 8px;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.post-body > hr {
+  margin-top: 48px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.post-body > pre {
+  overflow-x: auto;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 17px;
+}
+
+@media (max-width: 860px) {
+  .post-list li {
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 24px;
+  }
+  .post-list .cover-link {
+    grid-row: 1 / span 3;
+  }
+  .post-list small {
+    grid-row: auto;
+    grid-column: 2;
+  }
+}
+@media (max-width: 560px) {
+  .post-list li {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .post-list .cover-link {
+    grid-row: auto;
+    margin-bottom: 12px;
+  }
+  .post-list li :is(p, small) {
+    grid-column: 1;
+  }
+}

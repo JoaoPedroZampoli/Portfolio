@@ -1,7 +1,7 @@
 # Portfólio — João Pedro Zampoli
 
-Site pessoal bilíngue (pt-BR / en) construído com Next.js 15 (App Router), HeroUI e
-Tailwind CSS.
+Site pessoal bilíngue (pt-BR / en) construído com Next.js 16 (App Router) e
+CSS puro.
 
 O código da aplicação vive em [`portfolio/`](portfolio/) — veja o
 [README de lá](portfolio/README.md) para instruções de desenvolvimento,

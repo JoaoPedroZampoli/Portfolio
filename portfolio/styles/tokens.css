@@ -1,0 +1,37 @@
+/* Cores e medidas do site. O segundo valor de light-dark() é o do tema escuro. */
+:root {
+  color-scheme: light dark;
+
+  --background: light-dark(#fff, #0c0e11);
+  --surface: light-dark(#f2f4f7, #15191e);
+  --text: light-dark(#11151b, #eef1f5);
+  --text-muted: light-dark(#525c69, #a3adba);
+  --line: light-dark(#dde2e8, #272d35);
+  --accent: light-dark(#0a5fe0, #5aa2ff);
+  --button: #0a66f0;
+  --button-hover: #0853c8;
+  --warm: light-dark(#fdf0d6, #1f1a33);
+  --shadow: light-dark(#1b2a4526, #000a);
+
+  /* mapas do topo das páginas: a cor dos quarteirões e a das ruas */
+  --blocks: light-dark(#d3e3fb, #0b1420);
+  --streets: light-dark(#e6effd, #1b2d45);
+
+  /* lousa: não muda com o tema */
+  --board: #14181d;
+  --board-panel: #20262e;
+  --chalk: #f1eee4;
+  --chalk-muted: #c9c7bf;
+  --chalk-yellow: #f7c65b;
+
+  --gutter: clamp(20px, 5vw, 56px);
+  --section-space: clamp(72px, 9vw, 128px);
+}
+
+/* Classe posta no <html> pelo next-themes. */
+.light {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}

@@ -1,13 +1,11 @@
 import type { Locale } from "@/i18n/config";
 import type { Metadata } from "next";
 
-import { Card, CardBody } from "@heroui/card";
-import { Chip } from "@heroui/chip";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import NextLink from "next/link";
 
-import { Reveal } from "@/components/reveal";
-import { SectionHeader } from "@/components/section-header";
+import { PostCover } from "@/components/post-cover";
+import { RevealTitle } from "@/components/reveal-title";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { formatDate, getPosts } from "@/lib/blog";
@@ -41,75 +39,54 @@ export default async function BlogPage({
   const posts = await getPosts(typedLocale);
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-6 py-16 md:py-24">
-      <SectionHeader
-        as="h1"
-        subtitle={dict.blog.subtitle}
-        title={dict.blog.title}
-      />
-
-      {posts.length === 0 ? (
-        <Reveal immediate delay={0.2}>
-          <p className="text-center text-default-500 py-16">{dict.blog.empty}</p>
-        </Reveal>
-      ) : (
-        <div className="space-y-5">
-          {posts.map((post, index) => (
-            // Os primeiros entram junto com o cabeçalho; os de baixo, ao rolar.
-            <Reveal
-              key={post.slug}
-              delay={index < 3 ? 0.2 + index * 0.06 : index * 0.06}
-              immediate={index < 3}
-            >
-              <NextLink
-                className="block"
-                href={localePath(typedLocale, `/blog/${post.slug}`)}
-              >
-                <Card
-                  isHoverable
-                  className="border border-default-200"
-                  shadow="none"
-                >
-                  <CardBody className="p-6">
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-default-500 mb-3">
-                      <time dateTime={post.date}>
-                        {formatDate(post.date, typedLocale)}
-                      </time>
-                      <span aria-hidden="true">·</span>
-                      <span>
-                        {post.readingTime} {dict.blog.minutesRead}
-                      </span>
-                      {post.draft ? (
-                        <Chip color="warning" size="sm" variant="flat">
-                          draft
-                        </Chip>
-                      ) : null}
-                    </div>
-
-                    <h2 className="text-xl md:text-2xl font-bold text-foreground mb-2 tracking-tight">
-                      {post.title}
-                    </h2>
-                    <p className="text-default-600 text-sm leading-relaxed mb-4">
-                      {post.summary}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2">
-                      {post.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2.5 py-1 text-[11px] font-medium rounded-full bg-default-100 text-default-600"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </CardBody>
-                </Card>
-              </NextLink>
-            </Reveal>
-          ))}
+    <div className="page">
+      <div className="map map-poa page-title">
+        <div className="container">
+          <RevealTitle as="h1" text={dict.blog.title} />
+          <p>{dict.blog.subtitle}</p>
         </div>
-      )}
+      </div>
+
+      <div className="container post-list">
+        {posts.length === 0 ? (
+          <p>{dict.blog.empty}</p>
+        ) : (
+          <ul>
+            {posts.map((post) => (
+              <li key={post.slug}>
+                {/* Atalho para o mouse: o título já é o link de verdade. */}
+                <Link
+                  aria-hidden="true"
+                  className="cover-link"
+                  href={localePath(typedLocale, `/blog/${post.slug}`)}
+                  tabIndex={-1}
+                >
+                  <PostCover
+                    alt=""
+                    sizes="(min-width: 861px) 280px, (min-width: 561px) 200px, 92vw"
+                    src={post.cover}
+                  />
+                </Link>
+                <RevealTitle
+                  as="h2"
+                  href={localePath(typedLocale, `/blog/${post.slug}`)}
+                  text={post.title}
+                />
+                <small>
+                  {post.draft ? (
+                    dict.blog.draft
+                  ) : (
+                    <time dateTime={post.date}>
+                      {formatDate(post.date, typedLocale)}
+                    </time>
+                  )}
+                </small>
+                <p>{post.summary}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }

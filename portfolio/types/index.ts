@@ -1,62 +1,83 @@
-import type { SVGProps } from "react";
-
 import type { Localized } from "@/i18n/config";
 
-export type IconSvgProps = SVGProps<SVGSVGElement> & {
-  size?: number;
-};
-
 export type ProjectCategory = "web" | "games" | "data" | "systems";
+
+export interface ProjectImage {
+  /** Caminho em /public. */
+  src: string;
+  alt: Localized;
+  /** `object-position` do CSS: que parte aparece quando a imagem é cortada. */
+  position?: string;
+}
 
 export interface Project {
   /** Identificador estável, usado como key e âncora. */
   slug: string;
-  name: string;
-  /** Uma linha, exibida abaixo do nome. */
-  tagline: Localized;
+  name: string | Localized;
+  /** Idioma do nome, quando é o mesmo nas duas páginas. */
+  nameLang?: string;
+  /** O que o João fez, em uma frase. */
+  role: Localized;
   description: Localized;
+  /** Versão curta da descrição, para a página de projetos. */
+  summary?: Localized;
   category: ProjectCategory;
-  /** Ano ou intervalo, ex.: "2024 — atual". */
-  period: string;
-  tech: string[];
-  /** Aparece na home. */
-  featured?: boolean;
-  /** Caminhos em /public. Vazio => cai no fallback com monograma. */
-  images: string[];
+  period: string | Localized;
+  tech: string | Localized;
+  /** Onde aparece na home. Sem isso, fica só na página de projetos. */
+  featured?: "large" | "medium";
+  /** `slide` mostra a imagem inteira sobre um fundo azul, em vez de preencher o quadro. */
+  cover: ProjectImage & { slide?: boolean };
+  /** Telas com abas, para `featured: "large"`. */
+  screens?: (ProjectImage & { label: Localized })[];
   links: {
-    live?: string;
+    live?: { href: string; label: Localized };
     repo?: string;
   };
-  /** Par de cores Tailwind para o gradiente do card. */
-  accent: { from: string; to: string };
 }
 
 export type TimelineKind = "work" | "education" | "extension" | "volunteering";
 
 export interface TimelineEntry {
   id: string;
-  role: Localized;
-  /** String simples quando o nome é o mesmo nos dois idiomas. */
-  organization: string | Localized;
+  /** Nome exibido, ex.: "CodeLab Dev, Unifesp". */
+  title: Localized;
+  /** Nome da instituição, para os dados estruturados. */
+  organization: string;
   organizationUrl?: string;
   kind: TimelineKind;
-  start: string;
-  /** Ausente => em andamento. */
-  end?: string;
-  bullets: Localized<string[]>;
+  period: Localized;
+  /** Verdadeiro enquanto durar: é o que põe o emprego nos dados estruturados. */
+  current?: boolean;
+  text: Localized;
+  /** Desenho ao lado da entrada, em public/desenhos. */
+  doodle: DoodleProps;
 }
 
-export interface SkillGroup {
-  id: string;
-  label: Localized;
-  items: string[];
+export interface DoodleProps {
+  /** Arquivo em public/desenhos, sem a extensão: 8 quadros lado a lado. */
+  name: string;
+  /** Posição e tamanho, em px. */
+  x: number;
+  y: number;
+  size: number;
+  /** Duração de uma volta, em segundos. */
+  duration: number;
+  /** Anima em 40% do tempo e descansa no resto. */
+  rests?: boolean;
 }
 
-export interface LanguageSkill {
-  name: Localized;
-  level: Localized;
-  /** 0–100, usado na barra de proficiência. */
-  proficiency: number;
+/** Um traço de giz, gerado por scripts/trace-doodles.mjs. */
+export interface ChalkStroke {
+  /** Caminho SVG, em 300 unidades por desenho (ou por 1em, nos títulos). */
+  d: string;
+  width: number;
+  length: number;
+}
+
+export interface TitledText {
+  title: Localized;
+  text: Localized;
 }
 
 export interface BlogPostMeta {
@@ -66,6 +87,9 @@ export interface BlogPostMeta {
   date: string;
   tags: string[];
   readingTime: number;
+  /** Capa, em public/. Sem ela, o site mostra um mapa no lugar. */
+  cover?: string;
+  coverAlt: string;
   draft?: boolean;
 }
 

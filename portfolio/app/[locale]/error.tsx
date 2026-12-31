@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@heroui/button";
 import { useEffect } from "react";
 import { useParams } from "next/navigation";
 
@@ -15,7 +14,8 @@ export default function Error({
   reset: () => void;
 }) {
   const params = useParams();
-  const raw = typeof params?.locale === "string" ? params.locale : defaultLocale;
+  const raw =
+    typeof params?.locale === "string" ? params.locale : defaultLocale;
   const dict = getDictionary(isLocale(raw) ? raw : defaultLocale);
 
   useEffect(() => {
@@ -23,14 +23,16 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] gap-5 px-6 text-center">
-      <h1 className="text-2xl md:text-3xl font-bold text-foreground">
-        {dict.common.error}
-      </h1>
-      <p className="text-default-500 max-w-md">{dict.common.errorText}</p>
-      <Button color="primary" radius="full" onPress={reset}>
-        {dict.common.tryAgain}
-      </Button>
+    <div className="map page-title message">
+      <div className="container">
+        <h1>{dict.common.error}</h1>
+        <p>{dict.common.errorText}</p>
+        <div className="actions">
+          <button className="button" type="button" onClick={reset}>
+            {dict.common.tryAgain}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

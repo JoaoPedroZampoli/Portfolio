@@ -24,6 +24,8 @@ function parse(slug: string, raw: string): BlogPost {
     summary: String(data.summary ?? ""),
     date: String(data.date ?? ""),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+    cover: data.cover ? String(data.cover) : undefined,
+    coverAlt: String(data.coverAlt ?? ""),
     draft: data.draft === true,
     readingTime: estimateReadingTime(content),
     content,

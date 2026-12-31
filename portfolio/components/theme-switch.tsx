@@ -1,35 +1,21 @@
 "use client";
 
-import type { SwitchProps } from "@heroui/switch";
-import type { FC } from "react";
-
-import { useSwitch } from "@heroui/switch";
-import { useIsSSR } from "@react-aria/ssr";
-import { VisuallyHidden } from "@react-aria/visually-hidden";
 import clsx from "clsx";
 import { useTheme } from "next-themes";
+import { useState } from "react";
 import { flushSync } from "react-dom";
 
-import { MoonFilledIcon, SunFilledIcon } from "@/components/icons";
-
-export interface ThemeSwitchProps {
-  className?: string;
-  classNames?: SwitchProps["classNames"];
-  label?: string;
+interface ThemeSwitchProps {
+  label: string;
 }
 
-export const ThemeSwitch: FC<ThemeSwitchProps> = ({
-  className,
-  classNames,
-  label = "Toggle theme",
-}) => {
-  const { resolvedTheme, setTheme } = useTheme();
-  const isSSR = useIsSSR();
-
+export function ThemeSwitch({ label }: ThemeSwitchProps) {
   // `resolvedTheme`, não `theme`: com o padrão em "system" o `theme` vale a
-  // string "system", e o botão mostraria o ícone errado justamente para quem
-  // nunca tocou nele.
-  const isLight = resolvedTheme === "light" || isSSR;
+  // string "system", e o primeiro clique não saberia de qual tema está saindo.
+  const { resolvedTheme, setTheme } = useTheme();
+  // O ícone só gira depois de um clique: trocar de idioma remonta o <html>, a
+  // classe do tema sai e volta, e sem isto ele giraria sozinho.
+  const [animated, setAnimated] = useState(false);
 
   /**
    * Troca o tema com um crossfade da página inteira, pela View Transitions
@@ -46,10 +32,12 @@ export const ThemeSwitch: FC<ThemeSwitchProps> = ({
    * transição, então a checagem precisa ser feita aqui.
    */
   const toggleTheme = () => {
-    const next = isLight ? "dark" : "light";
+    const next = resolvedTheme === "dark" ? "light" : "dark";
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+
+    flushSync(() => setAnimated(true));
 
     if (!document.startViewTransition || reduceMotion) {
       setTheme(next);
@@ -57,82 +45,59 @@ export const ThemeSwitch: FC<ThemeSwitchProps> = ({
       return;
     }
 
-    document.startViewTransition(() => {
+    const transition = document.startViewTransition(() => {
       flushSync(() => setTheme(next));
     });
+
+    // Com a aba escondida ou outro clique no meio, o navegador cancela só a
+    // animação e rejeita `ready`; o tema troca do mesmo jeito. Um erro dentro
+    // do callback continua aparecendo, por `updateCallbackDone`.
+    transition.ready.catch(() => {});
   };
 
-  const {
-    Component,
-    slots,
-    isSelected,
-    getBaseProps,
-    getInputProps,
-    getWrapperProps,
-  } = useSwitch({
-    "aria-label": label,
-    isSelected: isLight,
-    onChange: toggleTheme,
-  });
-
-  // No servidor não se sabe o tema; o sol é o ícone neutro até hidratar.
-  const showSun = !isSelected || isSSR;
-
   return (
-    <Component
-      {...getBaseProps({
-        className: clsx(
-          "px-px transition-opacity hover:opacity-80 cursor-pointer",
-          className,
-          classNames?.base,
-        ),
-      })}
+    <button
+      aria-label={label}
+      className={clsx("control theme-switch", animated && "animated")}
+      title={label}
+      type="button"
+      onClick={toggleTheme}
     >
-      <VisuallyHidden>
-        <input {...getInputProps()} />
-      </VisuallyHidden>
-      <div
-        {...getWrapperProps()}
-        className={slots.wrapper({
-          class: clsx(
-            [
-              "w-auto h-auto",
-              "bg-transparent",
-              "rounded-lg",
-              "flex items-center justify-center",
-              "group-data-[selected=true]:bg-transparent",
-              "!text-default-500",
-              "pt-px px-0 mx-0",
-            ],
-            classNames?.wrapper,
-          ),
-        })}
-      >
-        {/*
-          Os dois ícones ficam empilhados e se revezam: o que sai gira e
-          encolhe, o que entra gira de volta ao lugar. O `theme-toggle` tira o
-          botão do crossfade da página (ver globals.css) — senão a rotação
-          apareceria fundida com a foto antiga do botão.
+      {/*
+          Os dois ícones vão no HTML e o CSS mostra o do tema de destino: lua no
+          claro, sol no escuro. O servidor não sabe o tema, e escolher aqui
+          faria o ícone errado piscar antes da hidratação.
         */}
-        <span className="relative block size-[22px] [view-transition-name:theme-toggle]">
-          <SunFilledIcon
-            className={clsx(
-              "absolute inset-0 transition-[transform,opacity] duration-500 ease-out",
-              showSun ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0",
-            )}
-            size={22}
-          />
-          <MoonFilledIcon
-            className={clsx(
-              "absolute inset-0 transition-[transform,opacity] duration-500 ease-out",
-              showSun ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100",
-            )}
-            size={22}
-          />
-        </span>
-      </div>
-    </Component>
+      <svg
+        aria-hidden="true"
+        className="moon"
+        fill="none"
+        height="22"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        viewBox="0 0 24 24"
+        width="22"
+      >
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+      </svg>
+      <svg
+        aria-hidden="true"
+        className="sun"
+        fill="none"
+        height="22"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="2"
+        viewBox="0 0 24 24"
+        width="22"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </svg>
+    </button>
   );
-};
+}
 
 export default ThemeSwitch;
