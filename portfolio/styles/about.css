@@ -113,9 +113,9 @@
   padding-left: 350px;
   background: url("/lousa/traj.webp") 0 0 / 330px 980px no-repeat;
 }
-/* 140px por item: é a distância entre os desenhos da trilha */
 .timeline li {
-  height: 140px;
+  min-height: 140px;
+  padding-block: 8px;
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
   gap: 0 20px;
@@ -260,9 +260,9 @@
   }
   .timeline li {
     position: relative;
-    height: auto;
+    min-height: 0;
     gap: 4px 28px;
-    padding-bottom: 30px;
+    padding-block: 0 30px;
     border: 0;
   }
   .timeline li::before {
@@ -293,10 +293,10 @@
 
 /* quem pediu menos movimento começa com tudo parado, mas ainda pode ligar os desenhos no botão */
 @media (prefers-reduced-motion: reduce) {
-  .playing .doodle {
+  .playing .doodle[data-on-screen="true"] {
     animation: frames var(--duration) steps(8, jump-none) infinite !important;
   }
-  .playing .doodle.rests {
+  .playing .doodle.rests[data-on-screen="true"] {
     animation-name: frames-with-rest !important;
   }
 }

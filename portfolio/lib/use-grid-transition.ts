@@ -5,6 +5,12 @@ import { flushSync } from "react-dom";
 
 const EASING = "cubic-bezier(0.3, 0.85, 0.2, 1)";
 
+function cancelAnimations(grid: HTMLElement) {
+  for (const element of [grid, ...Array.from(grid.children)]) {
+    element.getAnimations().forEach((animation) => animation.cancel());
+  }
+}
+
 /**
  * Anima a troca dos cartões de uma grade: quem sai some, quem fica desliza até
  * o novo lugar e quem chega entra em sequência.
@@ -25,6 +31,7 @@ export function useGridTransition(ref: RefObject<HTMLElement | null>) {
       !grid ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
+      if (grid) cancelAnimations(grid);
       commit();
 
       return;
@@ -41,9 +48,7 @@ export function useGridTransition(ref: RefObject<HTMLElement | null>) {
     );
     const leaving = Array.from(before.keys()).filter((card) => !stays(card));
 
-    for (const element of [grid, ...cards]) {
-      element.getAnimations().forEach((animation) => animation.cancel());
-    }
+    cancelAnimations(grid);
 
     const exits = leaving.map((card) =>
       card.animate(

@@ -97,10 +97,10 @@
   margin-top: 36px;
   font-size: 23px;
 }
-.post-body > :is(ul, ol) {
+.post-body :is(ul, ol) {
   padding-left: 1.2em;
 }
-.post-body > ul {
+.post-body ul {
   list-style: disc;
 }
 .post-body > blockquote {
